@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,35 +40,50 @@
             
             <div class="mb-3">
                 <label for="studentName" class="form-label">Full Name *</label>
-                <input type="text" class="form-control" name="studentName" placeholder="Enter full name" required>
+                <input type="text" class="form-control" name="studentName" placeholder="Enter full name" >
+                <span class= "text-danger">
+                  <?= $_SESSION['form_errors']['name_err'] ?? '' ?>
+                </span> 
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control" name="email" placeholder="email@example.com">
+                <label for="email" class="form-label">Email</label>
+                  <input type="text" class="form-control" name="email" placeholder="email@example.com">
+                    <span class= "text-danger">
+                         <?= $_SESSION['form_errors']['email_err'] ?? '' ?>
+                    </span> 
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="phone" class="form-label">Phone *</label>
-                    <input type="tel" class="form-control" name="phone" placeholder="017XXXXXXXX" required>
+                    <input type="tel" class="form-control" name="phone" placeholder="017XXXXXXXX" >
+                     <span class= "text-danger">
+                         <?= $_SESSION['form_errors']['phone_err'] ?? '' ?>
+                    </span> 
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="age" class="form-label">Age *</label>
-                    <input type="number" class="form-control" name="age" min="5" max="100" required>
+                    <input type="number" class="form-control" name="age" min="5" max="100" >
+                        <span class= "text-danger">
+                            <?= $_SESSION['form_errors']['age_err'] ?? '' ?>
+                        </span>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label for="dob" class="form-label">Date of Birth *</label>
-                    <input type="date" class="form-control" name="dob" required>
+                    <input type="date" class="form-control" name="dob">
+                   
                 </div>
             </div>
 
             <div class="mb-3">
                 <label for="address" class="form-label">Address *</label>
-                <textarea class="form-control" name="address" rows="2" placeholder="Full address" required></textarea>
-            </div>
+                <input type="text" class="form-control" name="address" placeholder="Full address">
+                 <span class= "text-danger">
+                    <?= $_SESSION['form_errors']['address_err'] ?? '' ?>
+                </div>
 
             <div class="mb-3">
                 <label for="paymentGateway" class="form-label">Payment Method *</label>
@@ -106,8 +124,8 @@
 
     // Basic form submission handler
     document.getElementById('admissionForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-        alert('Form submitted successfully!');
+        // event.preventDefault();
+        // alert('Form submitted successfully!');
     });
 </script>
 
